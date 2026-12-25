@@ -1,9 +1,9 @@
 # WORMWAKE
 
-An original VR game for Quest 3S. You call a 300 metre worm out of the sand, hook on, and ride it across the dunes of a ringed world.
+An original VR game for Quest 3S. You call a 300-meter worm out of the sand, hook on, and ride it across the dunes of a ringed world.
 It runs on the headset itself, in the Quest browser. Your PC only hands over the files.
 
-![A 300 metre worm bursts out of the sand, rears up and arcs overhead](docs/images/breach.gif)
+![A 300-meter worm bursts out of the sand, rears up and arcs overhead](docs/images/breach.gif)
 
 | Ride | Fight | Fly |
 |---|---|---|
@@ -13,7 +13,7 @@ It runs on the headset itself, in the Quest browser. Your PC only hands over the
 ## Screenshots
 | | |
 |---|---|
-| ![The worm crossing a dune towards a six-legged dredger](docs/images/worm-and-dredger.jpg) | ![The walled city of Kilnhold at sunset, its Great Lens on a tower](docs/images/kilnhold.jpg) |
+| ![The worm crossing a dune toward a six-legged dredger](docs/images/worm-and-dredger.jpg) | ![The walled city of Kilnhold at sunset, its Great Lens on a tower](docs/images/kilnhold.jpg) |
 | Closing in on a dredger | Kilnhold and the Great Lens |
 | ![Two walking dredgers seen over the worm's scaled back](docs/images/dredgers.jpg) | ![The worm at night, its markings glowing beside a beam of light](docs/images/night.jpg) |
 | The Cinder Combine's dredgers | Night in The Quiet Deep |
@@ -104,7 +104,7 @@ The horizon always stays level, and the left stick works if you would rather not
 
 ## What hooks do
 - **On the worm's back:** you move there. The head turns fastest, the middle takes less damage, and the tail lashes when you steer hard.
-- **On a dredger:** rips off armour, then the furnace behind it.
+- **On a dredger:** rips off armor, then the furnace behind it.
 - **On a gun tower:** hauls it down.
 
 ## If it feels wrong
