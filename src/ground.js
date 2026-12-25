@@ -83,5 +83,6 @@ export class Terrain {
     this.group = new THREE.Group(); scene.add(this.group);
     this.parts = quads.map((idx, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', attr); g.setIndex(idx); const m = new THREE.Mesh(g, this.mat); m.frustumCulled = false; m.renderOrder = 5; m.userData.a = [(i & 1) ? 1 : -1, (i & 2) ? 1 : -1]; this.group.add(m); return m; });
   }
-  update(p, fwd) { this.uC.value.set(p.x, p.z); const l = Math.hypot(fwd.x, fwd.z) || 1; for (const m of this.parts) { const [x, z] = m.userData.a; m.visible = l < .5 || (fwd.x * x + fwd.z * z) / l / 1.4142 > -.32; } }
+  update(p, fwd) { this.uC.value.set(p.x, p.z); const l = Math.hypot(fwd.x, fwd.z) || 1, dn = clamp(-fwd.y), az = Math.atan2(1.45, Math.sqrt(1 - dn * dn) - 1.45 * dn), lim = Math.min(-.32, Math.cos(Math.min(Math.PI, az + .905))); // looking down, the corners of a headset's view reach round behind you
+    for (const m of this.parts) { const [x, z] = m.userData.a; m.visible = l < .5 || dn > .5 || (fwd.x * x + fwd.z * z) / l / 1.4142 > lim; } }
 }

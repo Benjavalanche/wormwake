@@ -187,7 +187,7 @@ export class Mount {
   constructor(sys) { this.b = sys.add(new Body(0, 8.6, 300, 60, 6), 'indigo'); this.sys = sys; this.p = V3(); this.v = 0; this.vy = 0; this.yaw = 0; this.steer = 0; this.air = 0; this.airT = 0; this.sink = 0; this.dive = 0; this.boost = 1; this.boosting = false; this.max = 36; this.turn = .50; this.agile = 1; this.lt = 0; this.jaw = 0; this.landed = 0; this.launched = false; this.surge = 0; }
   place(x, z, yaw) { this.p.set(x, groundH(x, z) + 3, z); this.kick = 0; this.yaw = yaw; this.v = 20; this.vy = 0; this.lt = this.p.y; this.b.reset(x, this.p.y, z, yaw); this.b.on = true; }
   target() { const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw); const k = 1 + clamp((this.v - 36) / 44) * .35; let h = 0; for (const [d, w] of PLOUGH) h += groundH(this.p.x + fx * d * k, this.p.z + fz * d * k) * w; const g = groundH(this.p.x, this.p.z), q = h - g; return g + (q > 0 ? 6.5 * Math.tanh(q / 6.5) : 7.5 * Math.tanh(q / 7.5)) + 4.2 - this.dive * 6.6; }
-  leap(power = 1) { if (this.air > .2 || this.cave) return false; this.kick = .26; this.kv = Math.max(this.vy, 0) * .4 + (23 + this.v * .14) * power; this.k0 = this.vy; this.launched = true; this.air = .21; return true; }
+  leap(power = 1, T = .26) { if (this.air > .2 || this.cave) return false; this.kick = this.kT = T; this.kv = Math.max(this.vy, 0) * .4 + (23 + this.v * .14) * power; this.k0 = this.vy; this.launched = true; this.air = .21; return true; }
   update(dt, c) { // c: steer, dive, boost
     this.steer = damp(this.steer, clamp(c.steer, -1, 1), 4.5, dt); this.dive = damp(this.dive, this.air ? 0 : c.dive, 3.5, dt);
     this.boosting = c.boost && this.boost > .02 && !this.locked; this.boost = clamp(this.boost + dt * (this.boosting ? -.24 / (this.tank || 1) : .085)); this.surge = Math.max(0, this.surge - dt);
@@ -196,7 +196,7 @@ export class Mount {
     if (this.cave) { this.cave(dt); return; }
     const run = this.v * dt / Math.sqrt(1 + Math.min(1, (this.vy / Math.max(this.v, 8)) ** 2)); this.p.x -= Math.sin(this.yaw) * run; this.p.z -= Math.cos(this.yaw) * run;
     const t = this.target(), tv = clamp((t - this.lt) / Math.max(dt, .001), -30, 30); this.lt = t; const sink = this.sink = t - this.p.y; this.landed = 0;
-    if (this.kick > 0) { this.kick -= dt; const u = clamp(1 - this.kick / .26); this.vy = lerp(this.k0, this.kv, u * u * (3 - 2 * u)); this.air += dt; this.flew = true; } // heave off the sand over a quarter second
+    if (this.kick > 0) { this.kick -= dt; const u = clamp(1 - this.kick / this.kT); this.vy = lerp(this.k0, this.kv, u * u * (3 - 2 * u)); this.air += dt; this.flew = true; } // heave off the sand over a quarter second
     else if (sink > (this.launched ? -1.0 : -4.2) && !(this.launched && this.vy > 0)) { if (this.air > .35) { this.landed = Math.min(1.5, -(this.vy - tv) / 16); this.airT = this.air; } if (this.launched || this.air) { this.launched = false; } this.air = 0; this.flew = false; const a = 34 * sink + (tv - this.vy) * 7.5; this.vy += clamp(a, -30, 60) * dt; }
     else { this.air += dt; this.vy -= (this.launched || this.flew ? 17 : 34) * dt; if (this.launched) this.flew = true; }
     this.p.y += this.vy * dt; const floor = t - 5.6; if (this.p.y < floor) { this.p.y = floor; this.vy = Math.max(this.vy, tv); }

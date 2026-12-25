@@ -3,7 +3,7 @@
 An original VR game for Quest 3S. You call a 300 metre worm out of the sand, hook on, and ride it across the dunes of a ringed world.
 It runs on the headset itself, in the Quest browser. Your PC only hands over the files.
 
-![A 300 metre scaled worm with glowing eyes surges over a dune while a young one swims beside it](docs/images/worm.gif)
+![A 300 metre worm bursts out of the sand, rears up and arcs overhead](docs/images/breach.gif)
 
 | Ride | Fight | Fly |
 |---|---|---|
@@ -64,6 +64,7 @@ To go straight to riding, set Settings, Calling the worm, Skip it.
 | Take the ropes | Hold both grips | C |
 | Steer | Lift one hand. That scale rises and the worm turns that way. Or left stick | A / D |
 | Leap | Heave both hands up, or right stick up | Space |
+| Breach | Press both hands down until it coils (about a second), then heave up | Hold S, then Space |
 | Skim low, faster | Press both hands down, or right stick down | S |
 | Hold your course | Touch your fists together, or click the right stick. Grip again to steer | C |
 | Read your wrist | Raise your left forearm | Tab |
@@ -77,12 +78,15 @@ To go straight to riding, set Settings, Calling the worm, Skip it.
 | Roar when charged | B or Y | R |
 | Pause | Press the left stick | Esc |
 
+**Breaching** goes higher than a leap and lands like a hammer: the shockwave tears plates off dredgers, throws raiders and cracks walls. Land beside things, not only on them.
+
 ## Fighting boarders
 - **Draw:** grip at your chest. The worm holds its course while you fight. Let go to sheathe. (Keyboard: Q, then click.)
 - **Slash:** a real swing counts, a slow poke does not. Three hits, or one if it is staggered.
 - **Block:** put the blade between you and the cutter as it falls. That staggers it.
 - **Dodge:** lean or duck out of the way.
-- Leaping or roaring staggers everyone on deck.
+- Every blow drives them back a step, and a block slows time for a moment. That is your opening.
+- Leaping, breaching or roaring staggers everyone on deck.
 
 ## Flying the Skyray
 Hold both grips. Your arms are the wings.
