@@ -3,6 +3,27 @@
 An original VR game for Quest 3S. You call a 300 metre worm out of the sand, hook on, and ride it across the dunes of a ringed world.
 It runs on the headset itself, in the Quest browser. Your PC only hands over the files.
 
+![A 300 metre scaled worm with glowing eyes surges over a dune while a young one swims beside it](docs/images/worm.gif)
+
+| Ride | Fight | Fly |
+|---|---|---|
+| ![Steering the worm by lifting the scales on its back](docs/images/ride.gif) | ![A Stoker, a boiler-bodied machine, boards the worm and is cut down with a glass blade](docs/images/fight.gif) | ![Banking the Skyray over the desert](docs/images/fly.gif) |
+| Lift a scale and the worm turns that way | Stokers climb aboard. Clear the deck | Your two arms are its two wings |
+
+## Screenshots
+| | |
+|---|---|
+| ![The worm crossing a dune towards a six-legged dredger](docs/images/worm-and-dredger.jpg) | ![The walled city of Kilnhold at sunset, its Great Lens on a tower](docs/images/kilnhold.jpg) |
+| Closing in on a dredger | Kilnhold and the Great Lens |
+| ![Two walking dredgers seen over the worm's scaled back](docs/images/dredgers.jpg) | ![The worm at night, its markings glowing beside a beam of light](docs/images/night.jpg) |
+| The Cinder Combine's dredgers | Night in The Quiet Deep |
+| ![A round map on a screen worn on the forearm](docs/images/wrist-map.jpg) | ![The Skyray gliding on broad wings with its pilot standing below](docs/images/skyray.jpg) |
+| Map and stats live on your wrist | The Skyray |
+| ![A sandstorm rolling in behind a raider's sail-skiff](docs/images/storm.jpg) | ![The map table where rides are chosen](docs/images/map-table.jpg) |
+| A storm and a raider skiff | The map table, where every ride starts |
+
+Recorded from the game running on a PC. The views from outside use a free camera; in play you see through the rider's eyes.
+
 ## First time from GitHub
 You need [Node.js](https://nodejs.org) and [Git](https://git-scm.com). In Git Bash, inside the folder, run `bash tools/make_cert.sh` once.
 It makes the certificate the headset needs for VR. The built game is included, so there is nothing else to install.
