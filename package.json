@@ -1,0 +1,1 @@
+{"name":"wormwake","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs"},"devDependencies":{"esbuild":"^0.28.2","iwer":"^2.10.0","three":"^0.188.0"}}

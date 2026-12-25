@@ -1,0 +1,5 @@
+node_modules/
+# private to each PC: make your own with tools/make_cert.sh
+cert/
+*.pem
+.claude/

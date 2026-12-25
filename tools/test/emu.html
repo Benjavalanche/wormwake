@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><base href="/"><title>emu</title><style>body{margin:0;background:#000}canvas{position:fixed;inset:0;display:block}[hidden]{display:none!important}</style><canvas id=c></canvas><div id=load><div id=bar><i></i></div><p></p></div><div id=ui hidden><button id=vr></button><button id=flat></button><p id=note></p></div>
+<script type=module>
+window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),11);window.cancelAnimationFrame=clearTimeout;
+import { XRDevice, metaQuest3 } from '/node_modules/iwer/build/iwer.module.min.js';
+const d = window.D = new XRDevice(metaQuest3, { stereoEnabled: true }); d.installRuntime({ forceInstall: true }); d.position.set(0,1.6,0);
+const L=d.controllers.left,R=d.controllers.right; L.position.set(-.25,1.1,-.35); R.position.set(.25,1.1,-.35);
+window.wait=ms=>new Promise(r=>setTimeout(r,ms));
+window.glide=async(c,x,y,z,ms)=>{const p=c.position,a=[p.x,p.y,p.z],t0=performance.now();for(;;){const k=Math.min(1,(performance.now()-t0)/ms);p.set(a[0]+(x-a[0])*k,a[1]+(y-a[1])*k,a[2]+(z-a[2])*k);if(k>=1)break;await new Promise(r=>setTimeout(r,8));}};
+window.btn=(c,b,v)=>c.updateButtonValue(b,v);
+await import('/dist/main.js');await import('/tools/test/gest.js');
+</script>

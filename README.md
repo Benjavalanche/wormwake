@@ -1,0 +1,94 @@
+# WORMWAKE
+
+An original VR game for Quest 3S. You call a 300 metre worm out of the sand, hook on, and ride it across the dunes of a ringed world.
+It runs on the headset itself, in the Quest browser. Your PC only hands over the files.
+
+## First time from GitHub
+You need [Node.js](https://nodejs.org) and [Git](https://git-scm.com). In Git Bash, inside the folder, run `bash tools/make_cert.sh` once.
+It makes the certificate the headset needs for VR. The built game is included, so there is nothing else to install.
+
+## Play on the Quest
+1. On the PC, double-click `Play Wormwake.bat`. If Windows asks about the firewall, allow **private networks**.
+2. Put the headset on the same Wi-Fi and open the **https://** address the window shows in the Quest browser.
+3. The first time, choose **Advanced**, then **Proceed**. The warning appears because your PC made its own certificate.
+4. Press **Enter VR**, then touch a ride on the map table.
+
+If the page never loads, a VPN on the PC is the usual cause. Allow local network access in it, or pause it.
+
+## The Rising: the main game
+1. **Call it.** Plant the songstake. It rings three times, then something hears it. Glide clear to the green light.
+2. **Hook it.** When the worm circles you, grip for a hook, swing it at its side and let go. Pull in, hand over hand.
+3. **Hang on.** Hold both grips. The worm rolls, carries you up its flank, and you come out on top.
+4. **Ride.** Wreck the Cinder Combine's walking dredgers. Pass a camp's amber light and Bellfolk hook on to fight beside you.
+5. **Fight.** Stokers jump aboard from their boats. Draw your blade and clear the deck.
+6. **Fly.** After three dredgers your wrist shows RADIO. Call the Skyray, jump off the worm and climb in.
+7. **Raze Kilnhold.** Break the walls, silence the guns, destroy the foundries, bring down the Great Lens. Use the worm, the Skyray or both.
+
+To go straight to riding, set Settings, Calling the worm, Skip it.
+
+## Other rides
+| Ride | What happens |
+|---|---|
+| The Long Ride | Eight trials in a row, ending with the Ashmother |
+| The Quiet Deep | High night dunes. The great ship overhead drops pods to crack open |
+| The Glass Fields | Dredgers and raiders |
+| Kilnhold | Straight to the city |
+| Gate Run | Forty gates against your own ghost |
+| Siege | Endless raiders and boarders |
+| Free Ride | No damage, and the Skyray is ready from the start |
+
+## Riding
+| Action | Quest | Keyboard |
+|---|---|---|
+| Take the ropes | Hold both grips | C |
+| Steer | Lift one hand. That scale rises and the worm turns that way. Or left stick | A / D |
+| Leap | Heave both hands up, or right stick up | Space |
+| Skim low, faster | Press both hands down, or right stick down | S |
+| Hold your course | Touch your fists together, or click the right stick. Grip again to steer | C |
+| Read your wrist | Raise your left forearm | Tab |
+| Map, stats, radio, jump | Tap the wrist keys with your other finger | M map, T radio, J jump |
+| Throw a hook | Grip at your hip, swing, let go | G |
+| Pull the hook | Grip and pull, or trigger | Automatic |
+| Surge | A | Shift |
+| Spit swallowed wreckage | X | E |
+| Fire caster | Trigger | Mouse |
+| Throw a lance | Reach over your shoulder, grip, throw | F |
+| Roar when charged | B or Y | R |
+| Pause | Press the left stick | Esc |
+
+## Fighting boarders
+- **Draw:** grip at your chest. The worm holds its course while you fight. Let go to sheathe. (Keyboard: Q, then click.)
+- **Slash:** a real swing counts, a slow poke does not. Three hits, or one if it is staggered.
+- **Block:** put the blade between you and the cutter as it falls. That staggers it.
+- **Dodge:** lean or duck out of the way.
+- Leaping or roaring staggers everyone on deck.
+
+## Flying the Skyray
+Hold both grips. Your arms are the wings.
+| Action | Quest | Keyboard |
+|---|---|---|
+| Turn | One hand up, one hand down | A / D |
+| Climb or dive | Draw both hands back, or push them forward | S / W |
+| Gain height and speed | Beat both arms down, or press A | Space |
+| Fold and stoop | Bring your hands together | C |
+| Drop fire | X. Five pots, and they refill | E |
+| Fire caster | Trigger | Mouse |
+| Back to the worm | Fly near it, then JUMP on your wrist | J |
+
+The horizon always stays level, and the left stick works if you would rather not use your arms.
+
+## What hooks do
+- **On the worm's back:** you move there. The head turns fastest, the middle takes less damage, and the tail lashes when you steer hard.
+- **On a dredger:** rips off armour, then the furnace behind it.
+- **On a gun tower:** hauls it down.
+
+## If it feels wrong
+- Queasy: Settings, Comfort vignette, Strong. Steering, Gentle. Sitting down helps, and so does riding the middle of the back.
+- Not smooth: the game lowers distant detail and particles by itself, and restores them when it can. If that is not enough: Settings, Sharpness, Fast, then leave VR and enter again.
+- Smooth with room to spare: Sharpness, Sharp, or Refresh rate, 90 Hz.
+- Left-handed: Settings, Wrist display, Right arm.
+
+## Changing the game
+Source is in `src/`. Run `npm install` once, then `bash build.sh` after each edit. `tools/make_dunes.py` regenerates the landscape.
+`npm start` runs the same server as the .bat file. `cert/key.pem` is private to this PC, so don't share it.
+`tools/test/` holds the autopilot (`bot.js`) and the emulated headset playthrough (`gest.js`). They need `node server.mjs --dev`.
