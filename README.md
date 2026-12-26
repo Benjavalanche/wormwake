@@ -1,7 +1,7 @@
 # WORMWAKE
 
-An original VR game for Quest 3S. You call a 300-meter worm out of the sand, hook on, and ride it across the dunes of a ringed world.
-It runs on the headset itself, in the Quest browser. Your PC only hands over the files.
+An original VR game for Quest 3S that also plays on a PC. You call a 300-meter worm out of the sand, hook on, and ride it across the dunes of a ringed world.
+In VR it runs on the headset itself, in the Quest browser; your PC only hands over the files. On a PC, use a mouse and keyboard or a controller.
 
 ![A 300-meter worm bursts out of the sand, rears up and arcs overhead](docs/images/breach.gif)
 
@@ -22,11 +22,22 @@ It runs on the headset itself, in the Quest browser. Your PC only hands over the
 | ![A sandstorm rolling in behind a raider's sail-skiff](docs/images/storm.jpg) | ![The map table where rides are chosen](docs/images/map-table.jpg) |
 | A storm and a raider skiff | The map table, where every ride starts |
 
-Recorded from the game running on a PC. The views from outside use a free camera; in play you see through the rider's eyes.
+Recorded from the game running on a PC. The views from outside use a free camera; in play you see through the rider's eyes, and on a PC you can switch to a camera behind the rider.
 
 ## First time from GitHub
 You need [Node.js](https://nodejs.org) and [Git](https://git-scm.com). In Git Bash, inside the folder, run `bash tools/make_cert.sh` once.
-It makes the certificate the headset needs for VR. The built game is included, so there is nothing else to install.
+It makes the certificate the headset needs for VR; to play only on a PC, skip it. The built game is included, so there is nothing else to install.
+
+## Play on a PC
+Double-click `Play on PC.bat`, then press **Play**. No headset needed.
+
+- The game opens in its own window, in Chrome or Edge, and fills the screen. Closing it also stops the small server behind it.
+- Use a mouse and keyboard, or plug in a controller. The hints on screen follow whichever you touched last.
+- **V** switches between the rider's eyes and a camera behind the worm.
+- Wide screens show more desert without stretching it. Detail adjusts itself to keep 60 frames a second.
+- Settings has detail, width of view, look speed, flipped look, aiming dot, screen shake, rumble and sound.
+
+![The worm seen from behind on a PC, with its rider standing on its back](docs/images/pc-outside.jpg)
 
 ## Play on the Quest
 1. On the PC, double-click `Play Wormwake.bat`. If Windows asks about the firewall, allow **private networks**.
@@ -59,48 +70,50 @@ To go straight to riding, set Settings, Calling the worm, Skip it.
 | Free Ride | No damage, and the Skyray is ready from the start |
 
 ## Riding
-| Action | Quest | Keyboard |
-|---|---|---|
-| Take the ropes | Hold both grips | C |
-| Steer | Lift one hand. That scale rises and the worm turns that way. Or left stick | A / D |
-| Leap | Heave both hands up, or right stick up | Space |
-| Breach | Press both hands down until it coils (about a second), then heave up | Hold S, then Space |
-| Skim low, faster | Press both hands down, or right stick down | S |
-| Hold your course | Touch your fists together, or click the right stick. Grip again to steer | C |
-| Read your wrist | Raise your left forearm | Tab |
-| Map, stats, radio, jump | Tap the wrist keys with your other finger | M map, T radio, J jump |
-| Throw a hook | Grip at your hip, swing, let go | G |
-| Pull the hook | Grip and pull, or trigger | Automatic |
-| Surge | A | Shift |
-| Spit swallowed wreckage | X | E |
-| Fire caster | Trigger | Mouse |
-| Throw a lance | Reach over your shoulder, grip, throw | F |
-| Roar when charged | B or Y | R |
-| Pause | Press the left stick | Esc |
+| Action | Quest | Keyboard and mouse | Controller |
+|---|---|---|---|
+| Look around | Your head | Mouse | Right stick |
+| Steer | Hold both grips, lift one hand. That scale rises and the worm turns that way. Or left stick | A, D | Left stick |
+| Leap | Heave both hands up, or right stick up | Space | A |
+| Breach | Press both hands down until it coils (about a second), then heave up | Hold S, then Space | Hold B, then A |
+| Skim low, faster | Press both hands down, or right stick down | S | B |
+| Surge | A | W or Shift | LB |
+| Hold your course | Touch your fists together, or click the right stick. Grip again to steer | Let go of A and D | Let go of the stick |
+| Read your wrist | Raise your left forearm | Tab | D-pad up |
+| Wrist pages | Tap the wrist keys with your other finger | M | D-pad left |
+| Radio, jump | Tap the wrist key | T | D-pad right |
+| Throw a hook | Grip at your hip, swing, let go. Then grip and pull | G or middle click | RB |
+| Fire caster | Trigger | Left click | RT |
+| Throw a lance | Reach over your shoulder, grip, throw | F | Click right stick |
+| Spit swallowed wreckage | X | E | X |
+| Roar when charged | B or Y | R | Y |
+| See it from outside | | V, and the wheel to zoom | View |
+| Pause | Press the left stick | Esc | Menu |
 
 **Breaching** goes higher than a leap and lands like a hammer: the shockwave tears plates off dredgers, throws raiders and cracks walls. Land beside things, not only on them.
 
 ## Fighting boarders
-- **Draw:** grip at your chest. The worm holds its course while you fight. Let go to sheathe. (Keyboard: Q, then click.)
+- **Draw:** grip at your chest. The worm holds its course while you fight. Let go to sheathe. On a PC, click when one is close, or press Q (D-pad down).
 - **Slash:** a real swing counts, a slow poke does not. Three hits, or one if it is staggered.
-- **Block:** put the blade between you and the cutter as it falls. That staggers it.
-- **Dodge:** lean or duck out of the way.
+- **Block:** put the blade between you and the cutter as it falls. That staggers it. On a PC, hold right click (LT) to block, or press it just as the cutter falls to stagger them.
+- **Dodge:** lean or duck out of the way. On a PC, C ducks (click the left stick).
 - Every blow drives them back a step, and a block slows time for a moment. That is your opening.
 - Leaping, breaching or roaring staggers everyone on deck.
+- Glowing orbs can be batted back: swat them with your hand, or right click (LT) as they reach you.
 
 ## Flying the Skyray
 Hold both grips. Your arms are the wings.
-| Action | Quest | Keyboard |
-|---|---|---|
-| Turn | One hand up, one hand down | A / D |
-| Climb or dive | Draw both hands back, or push them forward | S / W |
-| Gain height and speed | Beat both arms down, or press A | Space |
-| Fold and stoop | Bring your hands together | C |
-| Drop fire | X. Five pots, and they refill | E |
-| Fire caster | Trigger | Mouse |
-| Back to the worm | Fly near it, then JUMP on your wrist | J |
+| Action | Quest | Keyboard and mouse | Controller |
+|---|---|---|---|
+| Turn | One hand up, one hand down | A, D | Left stick |
+| Climb or dive | Draw both hands back, or push them forward | S, W | Left stick back, forward |
+| Gain height and speed | Beat both arms down, or press A | Space | A |
+| Fold and stoop | Bring your hands together | C | B |
+| Drop fire | X. Five pots, and they refill | E | X |
+| Fire caster | Trigger | Left click | RT |
+| Back to the worm | Fly near it, then JUMP on your wrist | T | D-pad right |
 
-The horizon always stays level, and the left stick works if you would rather not use your arms.
+The horizon always stays level. In the headset, the left stick works if you would rather not use your arms.
 
 ## What hooks do
 - **On the worm's back:** you move there. The head turns fastest, the middle takes less damage, and the tail lashes when you steer hard.
@@ -112,8 +125,9 @@ The horizon always stays level, and the left stick works if you would rather not
 - Not smooth: the game lowers distant detail and particles by itself, and restores them when it can. If that is not enough: Settings, Sharpness, Fast, then leave VR and enter again.
 - Smooth with room to spare: Sharpness, Sharp, or Refresh rate, 90 Hz.
 - Left-handed: Settings, Wrist display, Right arm.
+- On a PC, not smooth: Settings, Detail, Low. Look too fast or slow: Look speed.
 
 ## Changing the game
 Source is in `src/`. Run `npm install` once, then `bash build.sh` after each edit. `tools/make_dunes.py` regenerates the landscape.
-`npm start` runs the same server as the .bat file. `cert/key.pem` is private to this PC, so don't share it.
+`npm start` runs the same server as `Play Wormwake.bat`, and `node server.mjs --pc` the same as `Play on PC.bat`. `cert/key.pem` is private to this PC, so don't share it.
 `tools/test/` holds the autopilot (`bot.js`) and the emulated headset playthrough (`gest.js`). They need `node server.mjs --dev`.
