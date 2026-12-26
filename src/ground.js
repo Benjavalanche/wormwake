@@ -61,9 +61,9 @@ vec3 sand(vec3 wp,vec2 extra,float ao,float churn){
   return c;
 }`;
 export class Terrain {
-  constructor(scene) {
-    const n = 64, half = n / 2, levels = 10, quads = [[], [], [], []], pos = [], map = new Map();
-    const vid = (x, z, l) => { const k = l * 10000 + (x + half) * 100 + z + half; let i = map.get(k); if (i === undefined) { i = pos.length / 3; pos.push(x, l, z); map.set(k, i); } return i; };
+  constructor(scene, n = 64) { // squares across each ring: 64 in a headset, 128 on a PC
+    const half = n / 2, levels = n > 64 ? 9 : 10, quads = [[], [], [], []], pos = [], map = new Map();
+    const vid = (x, z, l) => { const k = l * 1e6 + (x + half) * 1000 + z + half; let i = map.get(k); if (i === undefined) { i = pos.length / 3; pos.push(x, l, z); map.set(k, i); } return i; };
     for (let l = 0; l < levels; l++) for (let z = -half; z < half; z++) for (let x = -half; x < half; x++) {
       if (l > 0 && x >= -half / 2 + 1 && x < half / 2 && z >= -half / 2 + 1 && z < half / 2) continue;
       const q = quads[(x + .5 > 0 ? 1 : 0) + (z + .5 > 0 ? 2 : 0)], a = vid(x, z, l), b = vid(x + 1, z, l), c = vid(x, z + 1, l), d = vid(x + 1, z + 1, l);
@@ -74,7 +74,7 @@ export class Terrain {
     this.mat = mat({ light: true, uniforms: { uCenter: this.uC, uRipple: U.uRipple, uSandA: U.uSandA, uSandB: U.uSandB },
       vs: /* glsl */`uniform vec2 uCenter;varying vec3 vW;varying float vAO,vRel;
       void main(){float s=.75*exp2(position.y);vec2 g=position.xz;vec2 snap=floor(uCenter/(2.*s))*2.*s;vec2 p=snap+g*s;
-        vec2 dd=abs(p-uCenter)/(32.*s);float m=clamp((max(dd.x,dd.y)-.62)/.23,0.,1.);
+        vec2 dd=abs(p-uCenter)/(${half}.*s);float m=clamp((max(dd.x,dd.y)-.62)/.23,0.,1.);
         p-=mod(abs(g),2.)*s*m;
         vec2 t=textureLod(uHMap,p/TILE,max(position.y-1.+m,0.)).rg;
         float fk=flatK(p);vW=vec3(p.x,mix(t.r*uTall+macroH(p),uFlat.w,fk),p.y);vAO=mix(t.g,.95,fk);vRel=(t.r-textureLod(uHMap,p/TILE,6.).r)*(1.-fk)*uTall*.085;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
@@ -83,6 +83,6 @@ export class Terrain {
     this.group = new THREE.Group(); scene.add(this.group);
     this.parts = quads.map((idx, i) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', attr); g.setIndex(idx); const m = new THREE.Mesh(g, this.mat); m.frustumCulled = false; m.renderOrder = 5; m.userData.a = [(i & 1) ? 1 : -1, (i & 2) ? 1 : -1]; this.group.add(m); return m; });
   }
-  update(p, fwd) { this.uC.value.set(p.x, p.z); const l = Math.hypot(fwd.x, fwd.z) || 1, dn = clamp(-fwd.y), az = Math.atan2(1.45, Math.sqrt(1 - dn * dn) - 1.45 * dn), lim = Math.min(-.32, Math.cos(Math.min(Math.PI, az + .905))); // looking down, the corners of a headset's view reach round behind you
+  update(p, fwd, w = 1.45) { this.uC.value.set(p.x, p.z); const l = Math.hypot(fwd.x, fwd.z) || 1, dn = clamp(-fwd.y), az = Math.atan2(w, Math.sqrt(1 - dn * dn) - 1.45 * dn), lim = Math.min(-.32, Math.cos(Math.min(Math.PI, az + .905))); // looking down, the corners of a headset's view reach round behind you
     for (const m of this.parts) { const [x, z] = m.userData.a; m.visible = l < .5 || dn > .5 || (fwd.x * x + fwd.z * z) / l / 1.4142 > lim; } }
 }

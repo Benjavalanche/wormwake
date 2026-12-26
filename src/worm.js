@@ -121,7 +121,7 @@ export class Body {
 }
 const A = [0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0], W = [0, 0, 0, 0, 0], W2 = [0, 0, 0, 0, 0];
 export class WormSystem {
-  constructor(scene) {
+  constructor(scene, sm = 1024) {
     this.data = new Float32Array(SP * ROWS * 4); this.tex = new THREE.DataTexture(this.data, SP, ROWS, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.tex.needsUpdate = true;
     const v4 = () => Array.from({ length: MAXW }, () => new THREE.Vector4()), v3 = () => Array.from({ length: MAXW }, () => V3());
     this.u = { uSpine: { value: this.tex }, uInfo: { value: v4() }, uJaw: { value: new Array(MAXW).fill(0) }, uSeat: { value: 2 }, uPA: { value: v3() }, uPB: { value: v3() }, uPG: { value: v3() }, uScale: U.uScale, uGrain: U.uGrain, uSandA: U.uSandA };
@@ -133,7 +133,7 @@ export class WormSystem {
     this.shadowScene = new THREE.Scene(); this.uVP = { value: new THREE.Matrix4() };
     const dm = (g, v) => { const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, ...this.u, uVP: this.uVP }, vertexShader: GLSL + LIGHT.replace('uniform highp sampler2DShadow uShadowMap;', '').replace(/float shadowAt[\s\S]*?\n}\n/, '') + 'uniform mat4 uVP;' + v + 'gl_Position=uVP*vec4(W.xyz,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(1.);}', side: THREE.DoubleSide })); m.material.colorWrite = false; m.frustumCulled = false; this.shadowScene.add(m); return m; };
     this.smeshes = [dm(this.ss, BODYV), dm(this.hg, HEADV)];
-    const rt = this.rt = new THREE.WebGLRenderTarget(1024, 1024, { depthBuffer: true, generateMipmaps: false }); rt.depthTexture = new THREE.DepthTexture(1024, 1024, THREE.UnsignedIntType); rt.depthTexture.compareFunction = THREE.LessEqualCompare; rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter; U.uShadowMap.value = rt.depthTexture;
+    const rt = this.rt = new THREE.WebGLRenderTarget(sm, sm, { depthBuffer: true, generateMipmaps: false }); rt.depthTexture = new THREE.DepthTexture(sm, sm, THREE.UnsignedIntType); rt.depthTexture.compareFunction = THREE.LessEqualCompare; rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter; U.uShadowMap.value = rt.depthTexture;
     this.cam = new THREE.OrthographicCamera(-155, 155, 155, -155, 1, 700);
     this.wakes = [0, 1].map(i => this.wake(scene, i)); this.origin = V3(); this.sig = '';
   }
@@ -172,7 +172,7 @@ export class WormSystem {
   cast(mesh) { const m = new THREE.InstancedMesh(mesh.geometry, this.castMat || (this.castMat = (() => { const q = new THREE.ShaderMaterial({ uniforms: { uVP: this.uVP }, vertexShader: 'uniform mat4 uVP;void main(){gl_Position=uVP*modelMatrix*instanceMatrix*vec4(position,1.);}', fragmentShader: 'void main(){gl_FragColor=vec4(1.);}', side: THREE.DoubleSide }); q.colorWrite = false; return q; })()), 1); m.instanceMatrix = mesh.instanceMatrix; m.frustumCulled = false; m.onSync = () => { m.count = mesh.count; m.visible = mesh.visible && mesh.count > 0; }; (this.casters || (this.casters = [])).push(m); this.shadowScene.add(m); return mesh; }
   renderShadow(r, center) {
     for (const m of this.casters || []) m.onSync();
-    const c = this.cam, d = U.uSunDir.value, t = 310 / 1024, L = V3(-d.z, 0, d.x).normalize(), Up = V3().crossVectors(d, L); // snap to texels so the shadow never crawls
+    const c = this.cam, d = U.uSunDir.value, t = 310 / this.rt.width, L = V3(-d.z, 0, d.x).normalize(), Up = V3().crossVectors(d, L); // snap to texels so the shadow never crawls
     const a = Math.round(center.dot(L) / t) * t, b = Math.round(center.dot(Up) / t) * t, w = center.dot(d); const p = V3().addScaledVector(L, a).addScaledVector(Up, b).addScaledVector(d, w);
     c.position.copy(p).addScaledVector(d, 340); c.up.copy(Up); c.lookAt(p); c.updateMatrixWorld(); c.updateProjectionMatrix();
     this.uVP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse); U.uShadowMat.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(this.uVP.value);
